@@ -34,6 +34,7 @@ type ApplicationConfiguration struct {
 	Schedulers                        map[string]*builder.SchedulerConfiguration    `protobuf:"bytes,5,rep,name=schedulers,proto3" json:"schedulers,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	MaximumMessageSizeBytes           int64                                         `protobuf:"varint,8,opt,name=maximum_message_size_bytes,json=maximumMessageSizeBytes,proto3" json:"maximum_message_size_bytes,omitempty"`
 	Global                            *global.Configuration                         `protobuf:"bytes,9,opt,name=global,proto3" json:"global,omitempty"`
+	DeceptiveCapabilities             *v2.ServerCapabilities                        `protobuf:"bytes,22,opt,name=deceptive_capabilities,json=deceptiveCapabilities,proto3" json:"deceptive_capabilities,omitempty"`
 	ContentAddressableStorageServer   *ContentAddressableStorageServerConfiguration `protobuf:"bytes,17,opt,name=content_addressable_storage_server,json=contentAddressableStorageServer,proto3" json:"content_addressable_storage_server,omitempty"`
 	ActionCache                       *NonScannableBlobAccessConfiguration          `protobuf:"bytes,18,opt,name=action_cache,json=actionCache,proto3" json:"action_cache,omitempty"`
 	IndirectContentAddressableStorage *ScannableBlobAccessConfiguration             `protobuf:"bytes,10,opt,name=indirect_content_addressable_storage,json=indirectContentAddressableStorage,proto3" json:"indirect_content_addressable_storage,omitempty"`
@@ -100,6 +101,13 @@ func (x *ApplicationConfiguration) GetMaximumMessageSizeBytes() int64 {
 func (x *ApplicationConfiguration) GetGlobal() *global.Configuration {
 	if x != nil {
 		return x.Global
+	}
+	return nil
+}
+
+func (x *ApplicationConfiguration) GetDeceptiveCapabilities() *v2.ServerCapabilities {
+	if x != nil {
+		return x.DeceptiveCapabilities
 	}
 	return nil
 }
@@ -368,14 +376,15 @@ var File_github_com_buildbarn_bb_storage_pkg_proto_configuration_bb_storage_bb_s
 
 const file_github_com_buildbarn_bb_storage_pkg_proto_configuration_bb_storage_bb_storage_proto_rawDesc = "" +
 	"\n" +
-	"Sgithub.com/buildbarn/bb-storage/pkg/proto/configuration/bb_storage/bb_storage.proto\x12\"buildbarn.configuration.bb_storage\x1a6build/bazel/remote/execution/v2/remote_execution.proto\x1aGgithub.com/buildbarn/bb-storage/pkg/proto/configuration/auth/auth.proto\x1aQgithub.com/buildbarn/bb-storage/pkg/proto/configuration/blobstore/blobstore.proto\x1aMgithub.com/buildbarn/bb-storage/pkg/proto/configuration/builder/builder.proto\x1aKgithub.com/buildbarn/bb-storage/pkg/proto/configuration/global/global.proto\x1aGgithub.com/buildbarn/bb-storage/pkg/proto/configuration/grpc/grpc.proto\x1aGgithub.com/buildbarn/bb-storage/pkg/proto/configuration/zstd/zstd.proto\"\xd6\v\n" +
+	"Sgithub.com/buildbarn/bb-storage/pkg/proto/configuration/bb_storage/bb_storage.proto\x12\"buildbarn.configuration.bb_storage\x1a6build/bazel/remote/execution/v2/remote_execution.proto\x1aGgithub.com/buildbarn/bb-storage/pkg/proto/configuration/auth/auth.proto\x1aQgithub.com/buildbarn/bb-storage/pkg/proto/configuration/blobstore/blobstore.proto\x1aMgithub.com/buildbarn/bb-storage/pkg/proto/configuration/builder/builder.proto\x1aKgithub.com/buildbarn/bb-storage/pkg/proto/configuration/global/global.proto\x1aGgithub.com/buildbarn/bb-storage/pkg/proto/configuration/grpc/grpc.proto\x1aGgithub.com/buildbarn/bb-storage/pkg/proto/configuration/zstd/zstd.proto\"\xc2\f\n" +
 	"\x18ApplicationConfiguration\x12T\n" +
 	"\fgrpc_servers\x18\x04 \x03(\v21.buildbarn.configuration.grpc.ServerConfigurationR\vgrpcServers\x12l\n" +
 	"\n" +
 	"schedulers\x18\x05 \x03(\v2L.buildbarn.configuration.bb_storage.ApplicationConfiguration.SchedulersEntryR\n" +
 	"schedulers\x12;\n" +
 	"\x1amaximum_message_size_bytes\x18\b \x01(\x03R\x17maximumMessageSizeBytes\x12E\n" +
-	"\x06global\x18\t \x01(\v2-.buildbarn.configuration.global.ConfigurationR\x06global\x12\x9d\x01\n" +
+	"\x06global\x18\t \x01(\v2-.buildbarn.configuration.global.ConfigurationR\x06global\x12j\n" +
+	"\x16deceptive_capabilities\x18\x16 \x01(\v23.build.bazel.remote.execution.v2.ServerCapabilitiesR\x15deceptiveCapabilities\x12\x9d\x01\n" +
 	"\"content_addressable_storage_server\x18\x11 \x01(\v2P.buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfigurationR\x1fcontentAddressableStorageServer\x12j\n" +
 	"\faction_cache\x18\x12 \x01(\v2G.buildbarn.configuration.bb_storage.NonScannableBlobAccessConfigurationR\vactionCache\x12\x95\x01\n" +
 	"$indirect_content_addressable_storage\x18\n" +
@@ -425,42 +434,44 @@ var file_github_com_buildbarn_bb_storage_pkg_proto_configuration_bb_storage_bb_s
 	nil,                                                      // 4: buildbarn.configuration.bb_storage.ApplicationConfiguration.SchedulersEntry
 	(*grpc.ServerConfiguration)(nil),                         // 5: buildbarn.configuration.grpc.ServerConfiguration
 	(*global.Configuration)(nil),                             // 6: buildbarn.configuration.global.Configuration
-	(*auth.AuthorizerConfiguration)(nil),                     // 7: buildbarn.configuration.auth.AuthorizerConfiguration
-	(v2.Compressor_Value)(0),                                 // 8: build.bazel.remote.execution.v2.Compressor.Value
-	(*zstd.PoolConfiguration)(nil),                           // 9: buildbarn.configuration.zstd.PoolConfiguration
-	(*blobstore.ContentAddressableStorageConfiguration)(nil), // 10: buildbarn.configuration.blobstore.ContentAddressableStorageConfiguration
-	(*blobstore.BlobAccessConfiguration)(nil),                // 11: buildbarn.configuration.blobstore.BlobAccessConfiguration
-	(*builder.SchedulerConfiguration)(nil),                   // 12: buildbarn.configuration.builder.SchedulerConfiguration
+	(*v2.ServerCapabilities)(nil),                            // 7: build.bazel.remote.execution.v2.ServerCapabilities
+	(*auth.AuthorizerConfiguration)(nil),                     // 8: buildbarn.configuration.auth.AuthorizerConfiguration
+	(v2.Compressor_Value)(0),                                 // 9: build.bazel.remote.execution.v2.Compressor.Value
+	(*zstd.PoolConfiguration)(nil),                           // 10: buildbarn.configuration.zstd.PoolConfiguration
+	(*blobstore.ContentAddressableStorageConfiguration)(nil), // 11: buildbarn.configuration.blobstore.ContentAddressableStorageConfiguration
+	(*blobstore.BlobAccessConfiguration)(nil),                // 12: buildbarn.configuration.blobstore.BlobAccessConfiguration
+	(*builder.SchedulerConfiguration)(nil),                   // 13: buildbarn.configuration.builder.SchedulerConfiguration
 }
 var file_github_com_buildbarn_bb_storage_pkg_proto_configuration_bb_storage_bb_storage_proto_depIdxs = []int32{
 	5,  // 0: buildbarn.configuration.bb_storage.ApplicationConfiguration.grpc_servers:type_name -> buildbarn.configuration.grpc.ServerConfiguration
 	4,  // 1: buildbarn.configuration.bb_storage.ApplicationConfiguration.schedulers:type_name -> buildbarn.configuration.bb_storage.ApplicationConfiguration.SchedulersEntry
 	6,  // 2: buildbarn.configuration.bb_storage.ApplicationConfiguration.global:type_name -> buildbarn.configuration.global.Configuration
-	1,  // 3: buildbarn.configuration.bb_storage.ApplicationConfiguration.content_addressable_storage_server:type_name -> buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration
-	2,  // 4: buildbarn.configuration.bb_storage.ApplicationConfiguration.action_cache:type_name -> buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration
-	3,  // 5: buildbarn.configuration.bb_storage.ApplicationConfiguration.indirect_content_addressable_storage:type_name -> buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration
-	2,  // 6: buildbarn.configuration.bb_storage.ApplicationConfiguration.initial_size_class_cache:type_name -> buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration
-	2,  // 7: buildbarn.configuration.bb_storage.ApplicationConfiguration.file_system_access_cache:type_name -> buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration
-	7,  // 8: buildbarn.configuration.bb_storage.ApplicationConfiguration.execute_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	8,  // 9: buildbarn.configuration.bb_storage.ApplicationConfiguration.supported_compressors:type_name -> build.bazel.remote.execution.v2.Compressor.Value
-	9,  // 10: buildbarn.configuration.bb_storage.ApplicationConfiguration.zstd_pool:type_name -> buildbarn.configuration.zstd.PoolConfiguration
-	10, // 11: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.content_addressable_storage:type_name -> buildbarn.configuration.blobstore.ContentAddressableStorageConfiguration
-	7,  // 12: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.get_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	7,  // 13: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.put_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	7,  // 14: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.find_missing_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	11, // 15: buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration.backend:type_name -> buildbarn.configuration.blobstore.BlobAccessConfiguration
-	7,  // 16: buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration.get_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	7,  // 17: buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration.put_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	11, // 18: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.backend:type_name -> buildbarn.configuration.blobstore.BlobAccessConfiguration
-	7,  // 19: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.get_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	7,  // 20: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.put_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	7,  // 21: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.find_missing_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
-	12, // 22: buildbarn.configuration.bb_storage.ApplicationConfiguration.SchedulersEntry.value:type_name -> buildbarn.configuration.builder.SchedulerConfiguration
-	23, // [23:23] is the sub-list for method output_type
-	23, // [23:23] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	7,  // 3: buildbarn.configuration.bb_storage.ApplicationConfiguration.deceptive_capabilities:type_name -> build.bazel.remote.execution.v2.ServerCapabilities
+	1,  // 4: buildbarn.configuration.bb_storage.ApplicationConfiguration.content_addressable_storage_server:type_name -> buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration
+	2,  // 5: buildbarn.configuration.bb_storage.ApplicationConfiguration.action_cache:type_name -> buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration
+	3,  // 6: buildbarn.configuration.bb_storage.ApplicationConfiguration.indirect_content_addressable_storage:type_name -> buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration
+	2,  // 7: buildbarn.configuration.bb_storage.ApplicationConfiguration.initial_size_class_cache:type_name -> buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration
+	2,  // 8: buildbarn.configuration.bb_storage.ApplicationConfiguration.file_system_access_cache:type_name -> buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration
+	8,  // 9: buildbarn.configuration.bb_storage.ApplicationConfiguration.execute_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	9,  // 10: buildbarn.configuration.bb_storage.ApplicationConfiguration.supported_compressors:type_name -> build.bazel.remote.execution.v2.Compressor.Value
+	10, // 11: buildbarn.configuration.bb_storage.ApplicationConfiguration.zstd_pool:type_name -> buildbarn.configuration.zstd.PoolConfiguration
+	11, // 12: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.content_addressable_storage:type_name -> buildbarn.configuration.blobstore.ContentAddressableStorageConfiguration
+	8,  // 13: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.get_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	8,  // 14: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.put_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	8,  // 15: buildbarn.configuration.bb_storage.ContentAddressableStorageServerConfiguration.find_missing_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	12, // 16: buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration.backend:type_name -> buildbarn.configuration.blobstore.BlobAccessConfiguration
+	8,  // 17: buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration.get_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	8,  // 18: buildbarn.configuration.bb_storage.NonScannableBlobAccessConfiguration.put_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	12, // 19: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.backend:type_name -> buildbarn.configuration.blobstore.BlobAccessConfiguration
+	8,  // 20: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.get_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	8,  // 21: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.put_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	8,  // 22: buildbarn.configuration.bb_storage.ScannableBlobAccessConfiguration.find_missing_authorizer:type_name -> buildbarn.configuration.auth.AuthorizerConfiguration
+	13, // 23: buildbarn.configuration.bb_storage.ApplicationConfiguration.SchedulersEntry.value:type_name -> buildbarn.configuration.builder.SchedulerConfiguration
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() {

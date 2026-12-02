@@ -286,7 +286,14 @@ func main() {
 				if buildQueue != nil {
 					remoteexecution.RegisterExecutionServer(s, buildQueue)
 				}
-				if len(capabilitiesProviders) > 0 {
+				if configuration.DeceptiveCapabilities != nil {
+					remoteexecution.RegisterCapabilitiesServer(
+						s,
+						capabilities.NewServer(
+							capabilities.NewStaticProvider(configuration.DeceptiveCapabilities),
+						),
+					)
+				} else if len(capabilitiesProviders) > 0 {
 					capabilitiesProviders = append(
 						capabilitiesProviders,
 						capabilities.NewStaticProvider(&remoteexecution.ServerCapabilities{

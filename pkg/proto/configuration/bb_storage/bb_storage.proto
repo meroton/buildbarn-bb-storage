@@ -57,6 +57,17 @@ message ApplicationConfiguration {
   // Common configuration options that apply to all Buildbarn binaries.
   buildbarn.configuration.global.Configuration global = 9;
 
+  // Optional: Capabilities to be reported instead of the correct ones.
+  //
+  // This can be used to fool older Bazel versions into believing the server
+  // supports capabilities Bazel erroneously believes it requires.
+  //
+  // To extract a baseline of capabilities from an existing server, use e.g.
+  // 'grpcurl host:port
+  // build.bazel.remote.execution.v2.Capabilities.GetCapabilities'.
+  build.bazel.remote.execution.v2.ServerCapabilities deceptive_capabilities =
+      22;
+
   // Optional: Configurations for the Content Addressable Storage server
   // (CAS).
   ContentAddressableStorageServerConfiguration
